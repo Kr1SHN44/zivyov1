@@ -7,19 +7,22 @@ export const PlatformAnchor: React.FC = () => {
       <div className="max-w-4xl mx-auto text-center space-y-6">
         <div className="space-y-4">
           <div className="text-[10px] mono font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.4em]">
-            THE ZIVYO PLATFORM
+            THE EXPANSION ARCHITECTURE
           </div>
           <h2 className="text-4xl md:text-5xl font-semibold text-zinc-950 dark:text-zinc-50 tracking-tight">
-            The system behind governed growth
+            How Expansion Runs as a Continuous System
           </h2>
         </div>
         
         <div className="space-y-4 text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-2xl mx-auto">
           <p>
-            Zivyo is composed of connected workspaces. Each workspace holds context, ownership, constraints, and history.
+            Expansion does not reset between launches or markets.
           </p>
           <p>
-            From improving performance in existing channels to expanding deliberately into new markets, Zivyo keeps growth aligned as complexity increases.
+            Digital growth, retail rollout, regulatory milestones, and capital allocation operate inside one continuous system — not as disconnected initiatives.
+          </p>
+          <p className="font-semibold text-zinc-950 dark:text-zinc-50 pt-2">
+             This is the Expansion Architecture.
           </p>
         </div>
         

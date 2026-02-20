@@ -45,17 +45,14 @@ export const Hero: React.FC<HeroProps> = ({ onRequestAccess }) => {
             </div>
             
             <h1 className="animate-reveal delay-1s text-6xl md:text-7xl lg:text-[6rem] font-semibold tracking-tighter text-zinc-950 dark:text-zinc-50 leading-[0.95] pb-2">
-              The Growth <br/>
-              Platform <span className="text-zinc-300 dark:text-zinc-700">for</span> <br/>
-              <span className="text-zinc-300 dark:text-zinc-700">Brands at Scale</span>
+              The Operating <br/>
+              System <span className="text-zinc-300 dark:text-zinc-700">for</span> <br/>
+              <span className="text-zinc-300 dark:text-zinc-700">Expansion</span>
             </h1>
             
             <div className="space-y-4">
               <p className="animate-reveal delay-[1.5s] text-xl text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
-                Govern growth across channels and markets through one connected system for decisions, alignment, and outcomes.
-              </p>
-              <p className="animate-reveal delay-[1.7s] text-sm text-zinc-400 dark:text-zinc-500 max-w-lg leading-relaxed">
-                From improving performance in existing channels to expanding deliberately into new markets, Zivyo keeps growth aligned as complexity increases.
+                Unify expansion across markets and channels into one continuous system — where launches, revenue, regulatory readiness, and execution alignment remain connected and compound over time.
               </p>
             </div>
           </div>

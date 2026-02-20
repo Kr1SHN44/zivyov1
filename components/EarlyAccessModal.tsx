@@ -1,7 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Button } from './UI/Button';
-
+import {Button} from './UI/Button';
 interface EarlyAccessModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -22,39 +21,34 @@ export const EarlyAccessModal: React.FC<EarlyAccessModalProps> = ({ isOpen, onCl
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
+    
     if (isOpen) {
       window.addEventListener('keydown', handleEsc);
       document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
     }
+    
     return () => {
       window.removeEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Simulate API call
-    setSubmitted(true);
-  };
-
-  const handleBackdropClick = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget) onClose();
-  };
-
   return (
     <div 
-      className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fade-in"
-      onClick={handleBackdropClick}
+      className={`fixed inset-0 z-[1000] flex items-center justify-center p-6 animate-fade-in transition-all duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+      onClick={(e) => { 
+        // Close if clicking the backdrop (outer container)
+        if(e.target === e.currentTarget) onClose(); 
+      }}
     >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-zinc-950/40 dark:bg-black/60 backdrop-blur-sm" />
+      {/* Backdrop - pointer-events-none so clicks pass through to parent */}
+      <div className="absolute inset-0 bg-zinc-950/40 dark:bg-black/60 backdrop-blur-sm pointer-events-none" />
       
       {/* Modal Container */}
       <div 
-        className={`relative w-full max-w-[560px] bg-white dark:bg-zinc-900 rounded-[2.5rem] shadow-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden transition-all duration-300 transform ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+        className={`pointer-events-auto relative w-full max-w-[560px] bg-white dark:bg-zinc-900 rounded-[2.5rem] shadow-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden transition-all duration-300 transform ${isOpen ? 'scale-100' : 'scale-95'}`}
       >
         {/* Close Button */}
         <button 
@@ -81,7 +75,7 @@ export const EarlyAccessModal: React.FC<EarlyAccessModalProps> = ({ isOpen, onCl
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-[10px] mono uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-widest">Full Name</label>
@@ -156,9 +150,9 @@ export const EarlyAccessModal: React.FC<EarlyAccessModalProps> = ({ isOpen, onCl
                   />
                 </div>
 
-                <Button type="submit" className="w-full bg-zinc-950 dark:bg-zinc-50 text-white dark:text-zinc-950 py-4 rounded-xl shadow-xl hover:scale-[1.01] transition-transform">
+                <button type="submit" className="w-full bg-zinc-950 dark:bg-zinc-50 text-white dark:text-zinc-950 py-4 rounded-xl shadow-xl hover:scale-[1.01] transition-transform">
                   Request Access
-                </Button>
+                </button>
               </form>
             </div>
           ) : (
@@ -174,7 +168,7 @@ export const EarlyAccessModal: React.FC<EarlyAccessModalProps> = ({ isOpen, onCl
                   Our team will review your request and reach out shortly to discuss your growth objectives.
                 </p>
               </div>
-              <Button onClick={onClose} variant="outline" className="px-12 rounded-xl">Close</Button>
+              <button onClick={onClose} variant="outline" className="px-12 rounded-xl">Close</button>
             </div>
           )}
         </div>
@@ -182,3 +176,4 @@ export const EarlyAccessModal: React.FC<EarlyAccessModalProps> = ({ isOpen, onCl
     </div>
   );
 };
+    

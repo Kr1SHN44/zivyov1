@@ -1,70 +1,43 @@
 
-import React, { useState } from 'react';
-import { MockDashboard } from './UI/MockUI';
+import React from 'react';
 
 export const Platform: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'infra' | 'intel'>('infra');
-
-  const tabs = [
-    { id: 'infra' as const, label: 'Zivyo Infrastructure' },
-    { id: 'intel' as const, label: 'Workspace Intelligence Support' },
-  ];
-
   return (
     <section id="platform" className="py-20 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-900 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 space-y-10">
         
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-zinc-950 dark:bg-zinc-50 text-white dark:text-zinc-950 text-[10px] mono font-bold uppercase tracking-widest">Architecture</div>
-          <h2 className="text-4xl md:text-5xl font-semibold text-zinc-950 dark:text-zinc-50 tracking-tight">The Zivyo Engine</h2>
-          <p className="text-lg text-zinc-500 max-w-2xl mx-auto leading-relaxed">
-             A stateless logic layer that bridges the gap between central commercial intent and distributed channel execution.
-          </p>
-        </div>
-
-        {/* Tab Navigation */}
-        <div className="flex flex-col items-center">
-          <div className="inline-flex p-1.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-x-auto max-w-full">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-8 py-3 text-xs font-bold uppercase tracking-widest rounded-xl transition-all duration-300 whitespace-nowrap ${
-                  activeTab === tab.id
-                    ? 'bg-zinc-950 dark:bg-zinc-50 text-white dark:text-zinc-950 shadow-lg'
-                    : 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Tab Content Area */}
         <div className="relative min-h-[580px] flex items-center justify-center">
-          
-          {/* Infrastructure Tab */}
-          <div className={`absolute inset-0 transition-opacity duration-500 flex items-center justify-center ${activeTab === 'infra' ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
             <div className="grid lg:grid-cols-12 gap-8 items-center w-full max-w-6xl mx-auto">
-              {/* Left Steps */}
+              
+              {/* Left Principles (1-3) */}
               <div className="lg:col-span-3 space-y-5 order-2 lg:order-1 relative z-20">
+                 {/* Principle 1 */}
                  <div className="p-7 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-[2rem] shadow-sm space-y-4 group hover:border-emerald-500/50 transition-all duration-500">
                     <div className="w-10 h-10 bg-zinc-950 dark:bg-zinc-50 rounded-xl flex items-center justify-center text-white dark:text-zinc-950 font-bold mono text-sm shadow-xl">01</div>
                     <div className="space-y-2">
-                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Intent Ingest</h3>
+                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Unified Expansion State</h3>
                        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                          Structured capture of commercial policy—margins, pricing floors, and risk profiles.
+                          Every market, SKU, regulatory file, channel, and allocation exists within a shared state. No parallel trackers.
                        </p>
                     </div>
                  </div>
+                 {/* Principle 2 */}
                  <div className="p-7 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-[2rem] shadow-sm space-y-4 group hover:border-emerald-500/50 transition-all duration-500">
                     <div className="w-10 h-10 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl flex items-center justify-center text-zinc-950 dark:text-zinc-50 font-bold mono text-sm">02</div>
                     <div className="space-y-2">
-                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Signal Synthesis</h3>
+                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Structural Readiness</h3>
                        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                          High-velocity signal processing and interpretation against commercial intent.
+                          Regulatory clearance, inventory, and capital exposure must meet defined readiness conditions before scale.
+                       </p>
+                    </div>
+                 </div>
+                 {/* Principle 3 */}
+                 <div className="p-7 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-[2rem] shadow-sm space-y-4 group hover:border-emerald-500/50 transition-all duration-500">
+                    <div className="w-10 h-10 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl flex items-center justify-center text-zinc-950 dark:text-zinc-50 font-bold mono text-sm">03</div>
+                    <div className="space-y-2">
+                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Expansion Sequencing</h3>
+                       <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                          The system governs what advances next based on dependencies and live conditions.
                        </p>
                     </div>
                  </div>
@@ -91,7 +64,7 @@ export const Platform: React.FC = () => {
                        </div>
                        <div className="space-y-1 text-center">
                           <div className="text-[14px] mono font-bold text-white dark:text-zinc-950 uppercase tracking-[0.7em] leading-tight">Zivyo</div>
-                          <div className="text-[8px] mono text-zinc-500 dark:text-zinc-400 font-bold tracking-widest uppercase">Stateless Logic Layer</div>
+                          <div className="text-[8px] mono text-zinc-500 dark:text-zinc-400 font-bold tracking-widest uppercase">Expansion Arch.</div>
                        </div>
                     </div>
                  </div>
@@ -119,67 +92,43 @@ export const Platform: React.FC = () => {
                     <circle r="2" fill="#10b981">
                        <animateMotion path="M460 240 L 340 280" dur="3.5s" repeatCount="indefinite" />
                     </circle>
-                    <circle r="2" fill="#10b981">
-                       <animateMotion path="M140 360 L 260 320" dur="2.8s" repeatCount="indefinite" />
-                    </circle>
                  </svg>
               </div>
 
-              {/* Right Steps */}
+              {/* Right Principles (4-6) */}
               <div className="lg:col-span-3 space-y-5 order-3 relative z-20">
+                 {/* Principle 4 */}
                  <div className="p-7 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-[2rem] shadow-sm space-y-4 group hover:border-emerald-500/50 transition-all duration-500">
-                    <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white font-bold mono text-sm shadow-lg shadow-emerald-500/20">03</div>
+                    <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white font-bold mono text-sm shadow-lg shadow-emerald-500/20">04</div>
                     <div className="space-y-2">
-                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Outcome Audit</h3>
+                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Multi-Actor Coordination</h3>
                        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                          Drift detection and automated auditing of distributed channel performance.
+                          HQ, operators, and distributors operate within the same context. Coordination does not rely on spreadsheets.
                        </p>
                     </div>
                  </div>
+                 {/* Principle 5 */}
                  <div className="p-7 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-[2rem] shadow-sm space-y-4 group hover:border-emerald-500/50 transition-all duration-500">
-                    <div className="w-10 h-10 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl flex items-center justify-center text-zinc-950 dark:text-zinc-50 font-bold mono text-sm">04</div>
+                    <div className="w-10 h-10 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl flex items-center justify-center text-zinc-950 dark:text-zinc-50 font-bold mono text-sm">05</div>
                     <div className="space-y-2">
-                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Continuity Loop</h3>
+                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Expansion Exposure Governance</h3>
                        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                          Compounding decision memory to eliminate systemic growth risks.
+                          Investment and scale reflect live expansion conditions. Risk is surfaced early — before it compounds.
+                       </p>
+                    </div>
+                 </div>
+                 {/* Principle 6 */}
+                 <div className="p-7 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-[2rem] shadow-sm space-y-4 group hover:border-emerald-500/50 transition-all duration-500">
+                    <div className="w-10 h-10 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl flex items-center justify-center text-zinc-950 dark:text-zinc-50 font-bold mono text-sm">06</div>
+                    <div className="space-y-2">
+                       <h3 className="font-bold text-zinc-950 dark:text-zinc-50">Compounding Expansion Memory</h3>
+                       <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                          Every decision is traceable. Outcomes inform future sequencing. Expansion improves systematically.
                        </p>
                     </div>
                  </div>
               </div>
            </div>
-          </div>
-
-          {/* Intelligence Tab */}
-          <div className={`absolute inset-0 transition-opacity duration-500 flex items-center justify-center ${activeTab === 'intel' ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
-            <div className="grid lg:grid-cols-2 gap-16 items-center w-full max-w-6xl mx-auto px-6">
-              <div className="relative group">
-                <div className="absolute -inset-10 bg-emerald-500/5 dark:bg-emerald-400/5 blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                <MockDashboard type="LEARNING_LOGIC" />
-              </div>
-              <div className="space-y-6">
-                <div className="space-y-3">
-                  <div className="text-xs font-bold text-emerald-500 uppercase tracking-[0.4em] mono">Continuous Intelligence</div>
-                  <h2 className="text-4xl md:text-5xl font-semibold text-zinc-950 dark:text-zinc-50 tracking-tight leading-tight">Workspace Support</h2>
-                </div>
-                <p className="text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  Zivyo's intelligence layer compounds every decision. It preserves memory across teams, ensuring outcomes are compared against original strategic intent to drive perpetual optimization.
-                </p>
-                <div className="p-8 bg-zinc-950 dark:bg-zinc-50 rounded-3xl shadow-2xl relative overflow-hidden">
-                   <div className="absolute inset-0 grid-pattern opacity-5 pointer-events-none" />
-                   <div className="relative z-10 space-y-4">
-                      <div className="flex items-center space-x-3">
-                         <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                         <span className="text-[10px] mono text-zinc-500 font-bold uppercase tracking-widest">Active Learning Active</span>
-                      </div>
-                      <p className="text-sm text-zinc-400 dark:text-zinc-600 leading-relaxed">
-                        Signals are interpreted in context. Learning compounds over time to reduce future coordination load and eliminate repeatable risks.
-                      </p>
-                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>

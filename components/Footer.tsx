@@ -13,11 +13,8 @@ export const Footer: React.FC<FooterProps> = ({ onRequestAccess }) => {
         <div className="bg-zinc-950 dark:bg-zinc-50 rounded-[2.5rem] p-12 md:p-16 text-center space-y-10 shadow-2xl relative overflow-hidden">
           <div className="absolute inset-0 grid-pattern opacity-5 dark:opacity-10 pointer-events-none" />
           
-          <div className="relative z-10 space-y-6 max-w-2xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold text-white dark:text-zinc-950 tracking-tight leading-tight">Now Opening Early Access</h2>
-            <p className="text-zinc-400 dark:text-zinc-600 text-lg">
-              Zivyo is in controlled release. We are onboarding a limited number of brands operating across multiple channels and markets.
-            </p>
+          <div className="relative z-10 space-y-6 max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-5xl font-bold text-white dark:text-zinc-950 tracking-tight leading-tight">Expansion operates as a continuous, governed cycle — not a series of isolated initiatives.</h2>
           </div>
           
           <div className="relative z-10 flex flex-col sm:flex-row gap-4 justify-center">

@@ -3,31 +3,6 @@ import React from 'react';
 
 type MockType = 'CHANNEL_LOGIC' | 'EXPANSION_LOGIC' | 'LAUNCH_GATE' | 'LEARNING_LOGIC' | 'WORKSPACE_CORE';
 
-const ChartSVG: React.FC<{ color: string, points: string }> = ({ color, points }) => (
-  <svg viewBox="0 0 400 100" className="w-full h-full">
-    <path
-      d={points}
-      fill="none"
-      stroke={color}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="drop-shadow-[0_0_8px_rgba(16,185,129,0.3)]"
-    />
-    <path
-      d={`${points} L 400 100 L 0 100 Z`}
-      fill={`url(#gradient-${color.replace('#', '')})`}
-      opacity="0.1"
-    />
-    <defs>
-      <linearGradient id={`gradient-${color.replace('#', '')}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor={color} />
-        <stop offset="100%" stopColor={color} stopOpacity="0" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
-
 const SignalFlow: React.FC = () => (
   <div className="relative h-64 w-full flex items-center justify-center">
     {/* Source Nodes */}

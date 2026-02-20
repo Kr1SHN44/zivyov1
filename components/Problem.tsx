@@ -7,13 +7,12 @@ export const Problem: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-8">
-            <h2 className="text-5xl md:text-6xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1]">
-              Growth is distributed. <br/>
-              <span className="text-zinc-400 dark:text-zinc-600">Control is not.</span>
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1]">
+              A single Expansion Operating System powering applied expansion environments across markets.
             </h2>
-            <div className="space-y-6 text-zinc-600 dark:text-zinc-400 text-xl leading-relaxed max-w-lg">
-              <p>Growth spans channels, markets, teams, distributors, and partners. Decisions are central. Execution is distributed. Signals surface asynchronously.</p>
-              <p className="font-semibold text-zinc-950 dark:text-zinc-50">What’s missing is governance.</p>
+            <div className="space-y-6 text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed max-w-lg">
+              <p>Each environment governs a distinct layer of expansion — spanning digital commerce, retail execution, market activation, regulatory operations, and portfolio governance.</p>
+              <p className="font-semibold text-zinc-950 dark:text-zinc-50">Together, these environments operate as one continuous system, ensuring expansion advances with structure, sequencing, and accountability.</p>
             </div>
           </div>
           

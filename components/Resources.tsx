@@ -1,7 +1,19 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 const ResourceVisual: React.FC<{ type: 'framework' | 'playbook' | 'whitepaper' }> = ({ type }) => {
+  const [randomPoints, setRandomPoints] = useState<{cx: number, cy: number}[]>([]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setRandomPoints([...Array(12)].map(() => ({
+        cx: 50 + Math.random() * 80,
+        cy: 100 + Math.random() * 100
+      })));
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
   if (type === 'framework') {
     return (
       <svg viewBox="0 0 400 300" className="w-full h-full p-8">
@@ -68,8 +80,8 @@ const ResourceVisual: React.FC<{ type: 'framework' | 'playbook' | 'whitepaper' }
       <rect width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-zinc-100 dark:text-zinc-900" rx="16" />
       {/* Scattered vs Ordered */}
       <g opacity="0.4">
-        {[...Array(12)].map((_, i) => (
-          <circle key={i} cx={50 + Math.random() * 80} cy={100 + Math.random() * 100} r="2" fill="#ef4444" />
+        {randomPoints.map((point, i) => (
+          <circle key={i} cx={point.cx} cy={point.cy} r="2" fill="#ef4444" />
         ))}
         <path d="M60 120 L 130 180 M 50 200 L 110 140" stroke="#ef4444" strokeWidth="0.5" strokeDasharray="2 4" />
       </g>
